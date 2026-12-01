@@ -1,0 +1,169 @@
+/* ===== СБРОС + border-box (требование: универсальный селектор) ===== */
+* {
+    box-sizing: border-box;   /* Ширина/высота включают padding и border — предсказуемая вёрстка */
+    margin: 0;                /* Сбрасываем внешние отступы у всех элементов */
+    padding: 0;               /* Сбрасываем внутренние отступы */
+}
+
+/* ===== БАЗОВЫЕ СТИЛИ ТЕКСТА + Google-шрифт ===== */
+body {
+    font-family: 'Dela Gothic One', sans-serif; /* Google-шрифт ко всему тексту (требование) */
+    font-size: 14px;                            /* Базовый размер шрифта (требование) */
+    font-weight: normal;                        /* Явно задаём вес (требование лабы) */
+    color: #ffffff;                             /* Белый текст (требование) */
+    background-color: #121212;                  /* Тёмный фон сайта */
+    line-height: 1.5;                           /* Межстрочный интервал для читаемости */
+    display: flex;                              /* Флекс-контейнер */
+    flex-direction: column;                     /* Колонка: шапка → main → футер */
+    min-height: 100vh;                          /* Минимум на всю высоту экрана (прижимает футер) */
+}
+
+/* ===== БЛОКИ: margin / padding (требование) ===== */
+header, main, footer {
+    max-width: 900px;       /* Ограничение ширины контента */
+    margin: 0 auto;         /* Центрирование по горизонтали (margin: 0 auto) */
+    padding: 0 20px;        /* Боковые отступы (padding) */
+    width: 100%;            /* На всю ширину до max-width */
+}
+
+main {
+    flex: 1;                /* Растягивается, прижимая футер к низу (sticky footer) */
+    padding-bottom: 40px;   /* Отступ снизу, чтобы контент не прилипал к футеру */
+}
+
+header {
+    padding-top: 40px;      /* Отступ сверху шапки (padding) */
+    padding-bottom: 30px;   /* Отступ снизу шапки (padding) */
+}
+
+/* ===== ЗАГОЛОВКИ: font-size / font-weight / color (требование) ===== */
+h1 {
+    font-size: 24px;          /* Крупный размер (требование) */
+    font-weight: bold;        /* Явный вес (требование) */
+    text-transform: uppercase; /* Все буквы заглавные */
+    color: #fca311;           /* Оранжевый цвет (требование) */
+    margin-bottom: 30px;      /* Отступ до навигации */
+}
+
+h2 {
+    font-size: 16px;          /* Размер (требование) */
+    font-weight: bold;        /* Вес (требование) */
+    color: #fca311;           /* Оранжевый (требование) */
+    margin-top: 40px;         /* Отступ сверху между секциями */
+    margin-bottom: 20px;      /* Отступ до текста секции */
+}
+
+/* ===== НАВИГАЦИЯ: ссылки (требование) ===== */
+nav {
+    display: flex;          /* Пункты меню в строку */
+    flex-wrap: wrap;        /* На узких экранах переносятся */
+    gap: 15px;              /* Расстояние между пунктами */
+}
+
+nav a {
+    font-family: 'Dela Gothic One', sans-serif; /* Шрифт ссылок (требование) */
+    font-size: 12px;                             /* Размер (требование) */
+    color: #ffffff;                              /* Цвет (требование) */
+    text-decoration: none;                       /* Убираем подчёркивание (требование) */
+    transition: color 0.3s ease;                 /* Плавная смена цвета */
+}
+
+nav a:hover {
+    color: tomato;           /* Цвет меняется при наведении (требование :hover) */
+}
+
+nav a.active {
+    color: #fca311;          /* Активный пункт — оранжевый */
+}
+
+/* ===== ИЗОБРАЖЕНИЕ: width / height (требование) ===== */
+.main-image {
+    width: 100%;             /* Ширина (требование) */
+    height: auto;            /* Высота (требование) — пропорционально ширине */
+    display: block;          /* Убирает лишний отступ под inline-картинкой */
+    margin-bottom: 20px;     /* Отступ снизу до текста */
+    border: 4px solid #333;  /* Рамка вокруг картинки */
+    border-radius: 8px;      /* Скругление углов */
+}
+
+/* ===== ТЕКСТ СЕКЦИЙ: font-size / font-weight / color (требование) ===== */
+section p {
+    font-size: 14px;         /* Размер (требование) */
+    font-weight: normal;     /* Вес (требование) */
+    color: #ffffff;          /* Цвет (требование) */
+    margin-bottom: 15px;     /* Отступ между абзацами */
+}
+
+section ul {
+    padding-left: 20px;      /* Отступ слева для маркеров списка (padding) */
+}
+
+section ul li {
+    font-size: 14px;         /* Размер (требование) */
+    font-weight: normal;     /* Вес (требование) */
+    color: #ffffff;          /* Цвет (требование) */
+    margin-bottom: 10px;     /* Отступ между пунктами */
+    list-style-type: square; /* Квадратные маркеры */
+}
+
+section ul li::marker {
+    color: #fca311;          /* Оранжевые маркеры списка */
+}
+
+/* ===== ТАБЛИЦА: padding / border / border-collapse / text-align (требование) ===== */
+table {
+    width: 100%;                 /* Таблица на всю ширину */
+    border-collapse: collapse;   /* Убирает двойные границы (требование) */
+    margin-top: 20px;            /* Отступ сверху */
+    background-color: #1e1e1e;   /* Тёмный фон таблицы */
+}
+
+table th {
+    font-size: 12px;             /* Размер (требование) */
+    font-weight: bold;           /* Вес (требование) */
+    background-color: #2a2a2a;   /* Чуть светлее фон шапки */
+    color: #fca311;              /* Оранжевый текст заголовков (требование) */
+    border: 2px solid #444;      /* Границы (требование) */
+    padding: 15px 10px;          /* Внутренние отступы (требование) */
+    text-align: center;          /* По центру (требование) */
+}
+
+table td {
+    font-size: 14px;             /* Размер (требование) */
+    font-weight: normal;         /* Вес (требование) */
+    border: 2px solid #444;      /* Границы (требование) */
+    padding: 15px 10px;          /* Отступы (требование) */
+    text-align: center;          /* По центру (требование) */
+    color: #ffffff;              /* Цвет (требование) */
+}
+
+/* ===== ФУТЕР: background-color: black; color: white (требование) ===== */
+footer {
+    background-color: #000000; /* Чёрный фон (требование) */
+    color: #ffffff;            /* Белый текст (требование) */
+    padding: 40px 20px;        /* Отступы (padding) */
+    text-align: center;        /* По центру */
+    border-top: 2px solid #333; /* Линия сверху */
+}
+
+footer p {
+    font-size: 12px;           /* Размер (требование) */
+    font-weight: normal;       /* Вес (требование) */
+}
+
+footer a {
+    font-family: 'Dela Gothic One', sans-serif; /* Шрифт ссылки (требование) */
+    font-size: 12px;                             /* Размер (требование) */
+    color: #fca311;                              /* Цвет (требование) */
+    text-decoration: none;                       /* Без подчёркивания (требование) */
+}
+
+footer a:hover {
+    color: tomato;             /* Цвет меняется при наведении (требование) */
+}
+
+/* ===== МИНИМАЛЬНАЯ АДАПТИВНОСТЬ (не обязательна для лабы — можно удалить) ===== */
+@media (max-width: 600px) {
+    h1 { text-align: center; }                    /* Заголовок по центру на телефонах */
+    nav { flex-direction: column; align-items: center; } /* Меню в столбик */
+}
