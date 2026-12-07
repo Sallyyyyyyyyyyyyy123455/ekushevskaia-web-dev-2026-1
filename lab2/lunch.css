@@ -1,116 +1,116 @@
 /* Секции меню */
-.menu-section {
-    margin-bottom: 50px;
-}
+.menu-section { /* Оформление секции меню. */
+    margin-bottom: 50px; /* Задаём нижний внешний отступ (50px). */
+} /* Завершаем блок стилей. */
 
-.menu-section h2 {
-    font-family: 'Press Start 2P', cursive;
-    text-align: center;
-    margin-bottom: 35px;
-    color: #fca311;
-    text-shadow: 0 0 5px #fca311, 0 0 15px rgba(252, 163, 17, 0.6);
-    font-size: 18px;
-    overflow-wrap: anywhere;
-}
+.menu-section h2 { /* Оформление заголовков категорий. */
+    font-family: 'Press Start 2P', cursive; /* Задаём семейство шрифтов ('Press Start 2P', cursive). */
+    text-align: center; /* Задаём выравнивание текста (center). */
+    margin-bottom: 35px; /* Задаём нижний внешний отступ (35px). */
+    color: #fca311; /* Задаём цвет текста (#fca311). */
+    text-shadow: 0 0 5px #fca311, 0 0 15px rgba(252, 163, 17, 0.6); /* Добавляем тень тексту (0 0 5px #fca311, 0 0 15px rgba(252, 163, 17, 0.6)). */
+    font-size: 18px; /* Задаём размер шрифта (18px). */
+    overflow-wrap: anywhere; /* Разрешаем перенос длинных слов (anywhere). */
+} /* Завершаем блок стилей. */
 
 /* Сетка карточек */
-.dishes-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
+.dishes-grid { /* ТРЕБОВАНИЕ: CSS Grid для контейнера всех блюд. */
+    display: grid; /* ТРЕБОВАНИЕ: Создаём CSS Grid. */
+    grid-template-columns: repeat(3, 1fr); /* ТРЕБОВАНИЕ: Три равные колонки по 1fr. */
+    gap: 10px; /* ТРЕБОВАНИЕ: Отступ между карточками 10px. */
+} /* Завершаем блок стилей. */
 
-.dish-card {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    padding: 30px 40px;
-    border-radius: 35px;
-    cursor: pointer;
-    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
-    background-color: #ffffff;
-    color: #000000;
-    border: 2px solid transparent;
-    transition: border-color 0.3s ease;
-    overflow: hidden;
-}
+.dish-card { /* ТРЕБОВАНИЕ: Flexbox и оформление отдельной карточки блюда. */
+    display: flex; /* ТРЕБОВАНИЕ: Карточка является Flexbox-контейнером. */
+    flex-direction: column; /* ТРЕБОВАНИЕ: Элементы карточки располагаются вертикально. */
+    min-width: 0; /* Задаём минимальную ширину элемента (0). */
+    padding: 30px 40px; /* ТРЕБОВАНИЕ: Внутренние отступы 30px сверху и снизу, 40px по бокам. */
+    border-radius: 35px; /* ТРЕБОВАНИЕ: Радиус скругления карточки 35px. */
+    cursor: pointer; /* ТРЕБОВАНИЕ: Курсор pointer при наведении на карточку. */
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13)); /* ТРЕБОВАНИЕ: Тень drop-shadow с заданными в лабораторной параметрами. */
+    background-color: #ffffff; /* ТРЕБОВАНИЕ: Белый фон карточки. */
+    color: #000000; /* Задаём цвет текста (#000000). */
+    border: 2px solid transparent; /* ТРЕБОВАНИЕ: Резервируем сплошную границу толщиной 2px, чтобы карточка не смещалась при наведении. */
+    transition: border-color 0.3s ease; /* Добавляем плавный переход при изменении свойства (border-color 0.3s ease). */
+    overflow: hidden; /* Настраиваем отображение выходящего за границы содержимого (hidden). */
+} /* Завершаем блок стилей. */
 
-.dish-card:hover {
-    border-color: #fca311;
-    box-shadow: 0 0 20px rgba(252, 163, 17, 0.5);
-}
+.dish-card:hover { /* ТРЕБОВАНИЕ: Оформление карточки при наведении. */
+    border-color: #fca311; /* ТРЕБОВАНИЕ: При наведении граница становится оранжевой вместо tomato. */
+    box-shadow: 0 0 20px rgba(252, 163, 17, 0.5); /* Добавляем тень блоку (0 0 20px rgba(252, 163, 17, 0.5)). */
+} /* Завершаем блок стилей. */
 
-.dish-card img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    border-radius: 35px;
-    margin-bottom: 15px;
-    object-fit: cover;
-    border: 2px solid #000;
-}
+.dish-card img { /* ТРЕБОВАНИЕ: Оформление изображения блюда. */
+    width: 100%; /* ТРЕБОВАНИЕ: Изображение занимает всю ширину карточки. */
+    height: auto; /* Задаём высоту (auto). */
+    aspect-ratio: 4 / 3; /* Задаём соотношение сторон изображения (4 / 3). */
+    border-radius: 35px; /* ТРЕБОВАНИЕ: Скругление изображения 35px. */
+    margin-bottom: 15px; /* Задаём нижний внешний отступ (15px). */
+    object-fit: cover; /* Настраиваем заполнение области изображением (cover). */
+    border: 2px solid #000; /* Задаём границу элемента (2px solid #000). */
+} /* Завершаем блок стилей. */
 
-.dish-card .price {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 16px;
-    margin-bottom: 5px;
-    color: #000000;
-}
+.dish-card .price { /* ТРЕБОВАНИЕ: Оформление цены блюда. */
+    font-family: 'Press Start 2P', cursive; /* Задаём семейство шрифтов ('Press Start 2P', cursive). */
+    font-size: 16px; /* ТРЕБОВАНИЕ: Увеличиваем шрифт цены до 16px. */
+    margin-bottom: 5px; /* Задаём нижний внешний отступ (5px). */
+    color: #000000; /* Задаём цвет текста (#000000). */
+} /* Завершаем блок стилей. */
 
-.dish-card .name {
-    font-family: 'Dela Gothic One', sans-serif;
-    font-size: 18px;
-    margin-bottom: 10px;
-    flex-grow: 1;
-    color: #000000;
-    overflow-wrap: anywhere;
-}
+.dish-card .name { /* ТРЕБОВАНИЕ: Оформление названия блюда. */
+    font-family: 'Dela Gothic One', sans-serif; /* Задаём семейство шрифтов ('Dela Gothic One', sans-serif). */
+    font-size: 18px; /* ТРЕБОВАНИЕ: Увеличиваем шрифт названия до 18px. */
+    margin-bottom: 10px; /* Задаём нижний внешний отступ (10px). */
+    flex-grow: 1; /* ТРЕБОВАНИЕ: Название заполняет свободное место, выравнивая вес и кнопки карточек в строке. */
+    color: #000000; /* Задаём цвет текста (#000000). */
+    overflow-wrap: anywhere; /* Разрешаем перенос длинных слов (anywhere). */
+} /* Завершаем блок стилей. */
 
-.dish-card .weight {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 12px;
-    color: #777777;
-    align-self: flex-end;
-    margin-bottom: 15px;
-}
+.dish-card .weight { /* ТРЕБОВАНИЕ: Оформление веса или объёма блюда. */
+    font-family: 'Press Start 2P', cursive; /* Задаём семейство шрифтов ('Press Start 2P', cursive). */
+    font-size: 12px; /* Задаём размер шрифта (12px). */
+    color: #777777; /* ТРЕБОВАНИЕ: Вес или объём отображается серым цветом. */
+    align-self: flex-end; /* Выравниваем отдельный элемент по поперечной оси Flexbox (flex-end). */
+    margin-bottom: 15px; /* Задаём нижний внешний отступ (15px). */
+} /* Завершаем блок стилей. */
 
-.dish-card button {
-    font-family: 'Press Start 2P', cursive;
-    background-color: #f1eee9;
-    color: #000000;
-    margin-top: 10px;
-    padding: 10px 30px;
-    border-radius: 10px;
-    cursor: pointer;
-    border: 2px solid #000;
-    font-size: 12px;
-    width: 100%;
-    transition: background-color 0.3s ease;
-}
+.dish-card button { /* ТРЕБОВАНИЕ: Оформление кнопки «Добавить». */
+    font-family: 'Press Start 2P', cursive; /* Задаём семейство шрифтов ('Press Start 2P', cursive). */
+    background-color: #f1eee9; /* ТРЕБОВАНИЕ: Фон кнопки #f1eee9. */
+    color: #000000; /* Задаём цвет текста (#000000). */
+    margin-top: 10px; /* ТРЕБОВАНИЕ: Обязательный верхний отступ кнопки. */
+    padding: 10px 30px; /* ТРЕБОВАНИЕ: Внутренние отступы кнопки 10px по вертикали и 30px по горизонтали. */
+    border-radius: 10px; /* ТРЕБОВАНИЕ: Радиус скругления кнопки 10px. */
+    cursor: pointer; /* ТРЕБОВАНИЕ: Курсор pointer при наведении на кнопку. */
+    border: 2px solid #000; /* Задаём границу элемента (2px solid #000). */
+    font-size: 12px; /* Задаём размер шрифта (12px). */
+    width: 100%; /* Задаём ширину (100%). */
+    transition: background-color 0.3s ease; /* Добавляем плавный переход при изменении свойства (background-color 0.3s ease). */
+} /* Завершаем блок стилей. */
 
 /* Контекстный селектор: кнопка меняет цвет при наведении на карточку */
-.dish-card:hover button {
-    background-color: #fca311;
-}
+.dish-card:hover button { /* ТРЕБОВАНИЕ: Контекстный селектор меняет кнопку при наведении на карточку. */
+    background-color: #fca311; /* ТРЕБОВАНИЕ: Контекстный селектор меняет фон кнопки при наведении на всю карточку. */
+} /* Завершаем блок стилей. */
 
-@media (max-width: 800px) {
-    .dishes-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
+@media (max-width: 800px) { /* ТРЕБОВАНИЕ: Адаптивные стили для ширины экрана до 800px включительно. */
+    .dishes-grid { /* ТРЕБОВАНИЕ: CSS Grid для контейнера всех блюд. */
+        grid-template-columns: repeat(2, 1fr); /* ТРЕБОВАНИЕ: На планшете две равные колонки. */
+    } /* Завершаем блок стилей. */
+} /* Завершаем медиазапрос. */
 
-@media (max-width: 600px) {
-    .menu-section h2 {
-        text-align: center;
-    }
-    .dishes-grid {
-        grid-template-columns: 1fr;
-    }
-}
+@media (max-width: 600px) { /* ТРЕБОВАНИЕ: Адаптивные стили для ширины экрана до 600px включительно. */
+    .menu-section h2 { /* Оформление заголовков категорий. */
+        text-align: center; /* ТРЕБОВАНИЕ: Заголовки категорий выравниваются по центру. */
+    } /* Завершаем блок стилей. */
+    .dishes-grid { /* ТРЕБОВАНИЕ: CSS Grid для контейнера всех блюд. */
+        grid-template-columns: 1fr; /* ТРЕБОВАНИЕ: На телефоне одна колонка блюд. */
+    } /* Завершаем блок стилей. */
+} /* Завершаем медиазапрос. */
 
 /* Дополнительная защита от переполнения на очень узких экранах */
-@media (max-width: 320px) {
-    .dish-card button {
-        font-size: 10px;
-    }
-}
+@media (max-width: 320px) { /* Дополнительные стили для очень узких экранов. */
+    .dish-card button { /* ТРЕБОВАНИЕ: Оформление кнопки «Добавить». */
+        font-size: 10px; /* Задаём размер шрифта (10px). */
+    } /* Завершаем блок стилей. */
+} /* Завершаем медиазапрос. */
