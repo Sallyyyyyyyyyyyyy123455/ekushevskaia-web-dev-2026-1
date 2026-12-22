@@ -1,0 +1,118 @@
+<!DOCTYPE html> <!-- Объявляем современный стандарт HTML5. -->
+<html lang="ru"> <!-- Указываем русский язык документа. -->
+<head> <!-- Начинаем служебную часть документа. -->
+    <meta charset="UTF-8"> <!-- Указываем кодировку UTF-8 для корректного отображения русского текста. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ТРЕБОВАНИЕ ЛР2: Настраиваем viewport для адаптивности на мобильных устройствах. -->
+    <title>ШАУРМА PRO — Заказы</title> <!-- Задаём название вкладки браузера. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Заранее устанавливаем соединение с сервером Google Fonts. -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Заранее устанавливаем соединение с сервером Google Fonts. -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Dela+Gothic+One&amp;display=swap" rel="stylesheet"> <!-- ТРЕБОВАНИЕ ЛР2: Подключаем те же шрифты Google Fonts, что и на главной странице. -->
+    <link rel="stylesheet" href="style.css"> <!-- ТРЕБОВАНИЕ ЛР2: Подключаем общий файл стилей сайта. -->
+    <link rel="stylesheet" href="lunch.css"> <!-- ТРЕБОВАНИЕ ЛР2: Подключаем отдельный файл стилей страницы «Собрать ланч». -->
+    <link rel="stylesheet" href="lab8.css"> <!-- ЛР8: Стили страницы заказа. -->
+    <link rel="stylesheet" href="lab9.css"> <!-- ЛР9: Стили истории заказов и модальных окон. -->
+</head> <!-- Закрываем служебную часть страницы. -->
+<body> <!-- Начинаем видимое содержимое сайта. -->
+    <header> <!-- ТРЕБОВАНИЕ ЛР2: Создаём шапку сайта тегом header. -->
+        <h1>ШАУРМА PRO</h1> <!-- ТРЕБОВАНИЕ ЛР2: Главный заголовок сайта; на телефоне будет выровнен по центру. -->
+        <nav> <!-- ТРЕБОВАНИЕ ЛР2: Создаём блок навигации тегом nav. -->
+            <a href="index.html">О нас</a> <!-- ТРЕБОВАНИЕ ЛР2: ссылка на главную страницу. -->
+            <a href="lunch.html">Собрать ланч</a> <!-- Ссылка возвращает в меню. -->
+            <a href="order.html">Оформить заказ</a> <!-- ТРЕБОВАНИЕ ЛР8: Ссылка на отдельную страницу оформления заказа. -->
+            <a href="orders.html" class="active">Заказы</a> <!-- ЛР9: Ссылка на историю оформленных заказов. -->
+            <a href="#contacts">Контакты</a> <!-- Ссылка ведёт к контактным данным в футере. -->
+        </nav> <!-- Закрываем навигационное меню. -->
+    </header> <!-- Закрываем шапку сайта. -->
+
+    <main class="orders-main"> <!-- ЛР9: Основное содержимое страницы истории заказов. -->
+        <section class="menu-section" aria-labelledby="orders-title"> <!-- Раздел списка оформленных заказов. -->
+            <h2 id="orders-title">Заказы</h2> <!-- ЛР9: Заголовок страницы истории заказов. -->
+            <p id="menu-status" role="status">Загрузка заказов...</p> <!-- Сообщаем о процессе получения данных каталога и заказов. -->
+            <p id="orders-empty" hidden>У вас пока нет заказов. <a href="lunch.html">Собрать ланч</a>.</p> <!-- Показываем ссылку на меню при пустой истории. -->
+            <div id="orders-table-wrap" class="orders-table-wrap" hidden> <!-- ЛР9: Контейнер таблицы; разрешаем горизонтальную прокрутку на телефоне. -->
+                <table class="orders-table" aria-label="История заказов"> <!-- ЛР9: Таблица оформленных заказов. -->
+                    <thead> <!-- Создаём строку заголовков таблицы. -->
+                        <tr> <!-- Заголовки столбцов. -->
+                            <th scope="col">№</th> <!-- Порядковый номер заказа в отсортированном списке. -->
+                            <th scope="col">Дата оформления</th> <!-- Дата и время создания заказа. -->
+                            <th scope="col">Состав заказа</th> <!-- Названия выбранных блюд. -->
+                            <th scope="col">Стоимость</th> <!-- Общая стоимость заказа. -->
+                            <th scope="col">Время доставки</th> <!-- Запланированное время или доставка как можно скорее. -->
+                            <th scope="col">Действия</th> <!-- Кнопки просмотра, редактирования и удаления. -->
+                        </tr> <!-- Завершаем строку заголовков. -->
+                    </thead> <!-- Завершаем заголовочную часть таблицы. -->
+                    <tbody id="orders-list"></tbody> <!-- ЛР9: Строки добавляются JavaScript из ответа GET-запроса. -->
+                </table> <!-- Завершаем таблицу. -->
+            </div> <!-- Завершаем прокручиваемый контейнер таблицы. -->
+        </section> <!-- Завершаем раздел истории. -->
+    </main> <!-- Завершаем основное содержимое. -->
+
+    <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-dialog-title"> <!-- ЛР9: Общее модальное окно для трёх действий. -->
+        <div class="history-dialog-head"> <!-- Размещаем заголовок и крестик на одной строке. -->
+            <h2 id="history-dialog-title"></h2> <!-- JavaScript устанавливает заголовок нужного действия. -->
+            <button id="history-close" class="history-close" type="button" aria-label="Закрыть окно">×</button> <!-- ЛР9: Крестик закрывает окно. -->
+        </div> <!-- Завершаем шапку модального окна. -->
+
+        <section id="details-pane" hidden> <!-- ЛР9: Содержимое режима просмотра подробностей. -->
+            <dl id="order-details" class="order-details"></dl> <!-- Названия полей и значения создаются из полученного заказа. -->
+            <div class="history-dialog-actions"> <!-- Контейнер кнопок внизу окна. -->
+                <button type="button" class="history-button primary" data-close>Ок</button> <!-- ЛР9: Закрываем окно просмотра. -->
+            </div> <!-- Завершаем кнопки просмотра. -->
+        </section> <!-- Завершаем режим просмотра. -->
+
+        <form id="edit-form" hidden> <!-- ЛР9: Форма редактирования только разрешённых полей заказа. -->
+            <div class="history-field"> <!-- Группа имени клиента. -->
+                <label for="edit-name">Имя *</label> <!-- Подпись поля имени. -->
+                <input id="edit-name" name="full_name" type="text" required> <!-- ЛР9: Редактируем full_name. -->
+            </div> <!-- Завершаем группу имени. -->
+            <div class="history-field"> <!-- Группа адреса электронной почты. -->
+                <label for="edit-email">Email *</label> <!-- Подпись поля электронной почты. -->
+                <input id="edit-email" name="email" type="email" required> <!-- ЛР9: Редактируем email. -->
+            </div> <!-- Завершаем группу почты. -->
+            <div class="history-field"> <!-- Группа телефона. -->
+                <label for="edit-phone">Телефон *</label> <!-- Подпись телефона. -->
+                <input id="edit-phone" name="phone" type="tel" required> <!-- ЛР9: Редактируем phone. -->
+            </div> <!-- Завершаем группу телефона. -->
+            <div class="history-field"> <!-- Группа адреса доставки. -->
+                <label for="edit-address">Адрес доставки *</label> <!-- Подпись адреса. -->
+                <input id="edit-address" name="delivery_address" type="text" required> <!-- ЛР9: Редактируем delivery_address. -->
+            </div> <!-- Завершаем группу адреса. -->
+            <div class="history-field"> <!-- Группа типа доставки. -->
+                <label for="edit-delivery-type">Тип доставки *</label> <!-- Подпись выбора доставки. -->
+                <select id="edit-delivery-type" name="delivery_type" required> <!-- ЛР9: Редактируем delivery_type. -->
+                    <option value="now">Как можно скорее</option> <!-- Доставка без точного времени. -->
+                    <option value="by_time">К указанному времени</option> <!-- Доставка в выбранное время. -->
+                </select> <!-- Завершаем выбор типа. -->
+            </div> <!-- Завершаем группу типа доставки. -->
+            <div class="history-field" id="edit-time-group"> <!-- Группа времени доставки. -->
+                <label for="edit-time">Время доставки</label> <!-- Подпись поля времени. -->
+                <input id="edit-time" name="delivery_time" type="time" min="07:00" max="23:00" step="300"> <!-- ЛР9: Редактируем delivery_time с шагом 5 минут. -->
+            </div> <!-- Завершаем группу времени. -->
+            <div class="history-field"> <!-- Группа комментария. -->
+                <label for="edit-comment">Комментарий</label> <!-- Подпись необязательного комментария. -->
+                <textarea id="edit-comment" name="comment" rows="3"></textarea> <!-- ЛР9: Редактируем comment. -->
+            </div> <!-- Завершаем группу комментария. -->
+            <div class="history-dialog-actions"> <!-- Кнопки сохранения и отмены. -->
+                <button type="button" class="history-button" data-close>Отмена</button> <!-- Закрываем форму без изменений. -->
+                <button type="submit" id="save-edit" class="history-button primary">Сохранить</button> <!-- ЛР9: Отправляем PUT-запрос. -->
+            </div> <!-- Завершаем кнопки формы. -->
+        </form> <!-- Завершаем форму редактирования. -->
+
+        <section id="delete-pane" hidden> <!-- ЛР9: Режим подтверждения удаления. -->
+            <p id="delete-message"></p> <!-- JavaScript выводит номер удаляемого заказа. -->
+            <div class="history-dialog-actions"> <!-- Кнопки подтверждения действия. -->
+                <button type="button" class="history-button" data-close>Отмена</button> <!-- Отменяем удаление без запроса. -->
+                <button type="button" id="confirm-delete" class="history-button danger">Да</button> <!-- ЛР9: Отправляем DELETE-запрос после подтверждения. -->
+            </div> <!-- Завершаем кнопки удаления. -->
+        </section> <!-- Завершаем режим удаления. -->
+    </dialog> <!-- Закрываем общее модальное окно. -->
+
+    <footer id="contacts"> <!-- ТРЕБОВАНИЕ ЛР2: Создаём футер с контактами; id используется для перехода по ссылке. -->
+        <p>Позвонить нам <a href="tel:+70000000000">+7-000-000-00-00</a></p> <!-- ТРЕБОВАНИЕ ЛР2: Контактные данные и ссылка для телефонного звонка. -->
+    </footer> <!-- Закрываем футер сайта. -->
+    <script src="dishes.js"></script> <!-- ЛР7–9: Получаем каталог для названий и цен. -->
+    <script src="validation.js"></script> <!-- ЛР6–9: Используем прежние модальные уведомления об ошибках и успехе. -->
+    <script src="api.js"></script> <!-- ЛР9: Общий интерфейс HTTP-запросов. -->
+    <script src="orders.js"></script> <!-- ЛР9: Список заказов, просмотр, редактирование и удаление. -->
+</body> <!-- Закрываем видимую часть страницы. -->
+</html> <!-- Закрываем HTML-документ. -->
